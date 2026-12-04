@@ -1,0 +1,9 @@
+{
+  "type": "calibration.completed",
+  "runId": "01JBF7G8Q5Y9Z3K6M2N4P8R1T0",
+  "seq": 6,
+  "ts": "2026-11-02T09:41:05Z",
+  "snapshotId": "snap_2026_11_02_a",
+  "groups": 18,
+  "fallbacks": 1
+}

@@ -1,0 +1,21 @@
+{
+  "name": "@meridian/contracts",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./fixtures/*": "./fixtures/*"
+  },
+  "scripts": {
+    "build": "tsc -b",
+    "test": "vitest run",
+    "gen:schemas": "node dist/generate-schemas.js"
+  },
+  "dependencies": {
+    "zod": "^4.6.7"
+  }
+}

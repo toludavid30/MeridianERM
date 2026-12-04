@@ -1,0 +1,20 @@
+{
+  "runId": "01JBF7G8Q5Y9Z3K6M2N4P8R1T0",
+  "engineContract": "1.0",
+  "seed": "18446744073709551615",
+  "iterations": 10000,
+  "snapshotId": "snap_2026_11_02_a",
+  "config": {
+    "horizonDays": 63,
+    "confidence": [0.95, 0.99],
+    "copula": { "supply": 0.3, "energy": 0.3 },
+    "marketFactors": [{ "symbol": "COPPER" }, { "symbol": "EURUSD" }],
+    "orders": [
+      { "id": "o_1", "revenue": 480000, "deadlineDays": 45, "penaltyRate": 0.02, "lostSalesFrac": 0.15 }
+    ],
+    "parts": [
+      { "id": "p_1", "legs": [{ "supplierId": "s_1", "leadTimeDays": 10, "probability": 0.95, "cost": 100 }] }
+    ],
+    "mitigations": [{ "type": "dual_source", "partId": "p_1" }]
+  }
+}

@@ -1,0 +1,251 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "runId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64
+    },
+    "engineContract": {
+      "type": "string",
+      "const": "1.0"
+    },
+    "seed": {
+      "type": "string",
+      "maxLength": 20,
+      "pattern": "^(0|[1-9][0-9]{0,18}|1[0-7][0-9]{18}|18[0-3][0-9]{17}|184[0-3][0-9]{16}|1844[0-5][0-9]{15}|18446[0-6][0-9]{14}|184467[0-3][0-9]{13}|1844674[0-3][0-9]{12}|184467440[0-6][0-9]{10}|1844674407[0-2][0-9]{9}|18446744073[0-6][0-9]{8}|1844674407370[0-8][0-9]{6}|18446744073709[0-4][0-9]{5}|184467440737095[0-4][0-9]{4}|1844674407370955[0-0][0-9]{3}|18446744073709551[0-5][0-9]{2}|184467440737095516[0-0][0-9]{1}|1844674407370955161[0-4][0-9]{0}|18446744073709551615)$"
+    },
+    "iterations": {
+      "type": "integer",
+      "minimum": 1000,
+      "maximum": 100000
+    },
+    "snapshotId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64
+    },
+    "config": {
+      "type": "object",
+      "properties": {
+        "horizonDays": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 365
+        },
+        "confidence": {
+          "minItems": 1,
+          "maxItems": 10,
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": 0.5,
+            "maximum": 0.9999
+          }
+        },
+        "copula": {
+          "type": "object",
+          "properties": {
+            "supply": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 0.8
+            },
+            "energy": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 0.8
+            }
+          },
+          "required": [
+            "supply",
+            "energy"
+          ],
+          "additionalProperties": false
+        },
+        "energyStress": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10
+        },
+        "marketFactors": {
+          "maxItems": 8,
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "symbol": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 32
+              },
+              "volatility": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 10
+              }
+            },
+            "required": [
+              "symbol"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "orders": {
+          "maxItems": 500,
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64
+              },
+              "revenue": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1000000000000
+              },
+              "deadlineDays": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 3650
+              },
+              "penaltyRate": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "lostSalesFrac": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              }
+            },
+            "required": [
+              "id",
+              "revenue",
+              "deadlineDays",
+              "penaltyRate",
+              "lostSalesFrac"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "parts": {
+          "maxItems": 2000,
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64
+              },
+              "legs": {
+                "maxItems": 16,
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "supplierId": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 64
+                    },
+                    "leadTimeDays": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 3650
+                    },
+                    "probability": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1
+                    },
+                    "cost": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1000000000000
+                    }
+                  },
+                  "required": [
+                    "supplierId",
+                    "leadTimeDays",
+                    "probability",
+                    "cost"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "id",
+              "legs"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "mitigations": {
+          "maxItems": 100,
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "enum": [
+                  "dual_source",
+                  "add_buffer",
+                  "expedite",
+                  "hedge_fx"
+                ]
+              },
+              "partId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64
+              },
+              "supplierId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64
+              },
+              "value": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1000000000000
+              }
+            },
+            "required": [
+              "type"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "horizonDays",
+        "confidence",
+        "copula",
+        "marketFactors",
+        "orders",
+        "parts",
+        "mitigations"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "runId",
+    "engineContract",
+    "seed",
+    "iterations",
+    "snapshotId",
+    "config"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,10 @@
+{
+  "type": "run.progress",
+  "runId": "01JBF7G8Q5Y9Z3K6M2N4P8R1T0",
+  "seq": 2,
+  "ts": "2026-11-02T09:41:01Z",
+  "pct": 42.5,
+  "iterationsDone": 4250,
+  "itersPerSec": 18400,
+  "partial": { "meanLoss": 1820000, "var95": 6100000 }
+}

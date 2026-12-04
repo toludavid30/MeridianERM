@@ -1,0 +1,9 @@
+{
+  "type": "run.started",
+  "runId": "01JBF7G8Q5Y9Z3K6M2N4P8R1T0",
+  "seq": 1,
+  "ts": "2026-11-02T09:41:00Z",
+  "engineVersion": "1.0.3",
+  "iterations": 10000,
+  "threads": 8
+}

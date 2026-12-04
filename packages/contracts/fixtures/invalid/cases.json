@@ -1,0 +1,26 @@
+[
+  { "base": "simulate-job.json", "path": [], "operation": "add", "value": true },
+  { "base": "simulate-job.json", "path": ["iterations"], "operation": "set", "value": 100001 },
+  { "base": "simulate-job.json", "path": ["seed"], "operation": "set", "value": "not-a-decimal" },
+  { "base": "simulate-job.json", "path": ["seed"], "operation": "set", "value": "18446744073709551616" },
+  { "base": "simulate-job.json", "path": ["engineContract"], "operation": "set", "value": "2.0" },
+  {
+    "base": "simulate-job.json",
+    "path": ["config", "marketFactors"],
+    "operation": "oversize",
+    "value": { "symbol": "TOO_MANY" }
+  },
+  { "base": "run-started.json", "path": [], "operation": "add", "value": true },
+  { "base": "run-progress.json", "path": ["pct"], "operation": "set", "value": 101 },
+  { "base": "run-completed.json", "path": ["timings", "computeMs"], "operation": "set", "value": -1 },
+  { "base": "run-failed.json", "path": ["errorCode"], "operation": "set", "value": "NOT_A_CODE" },
+  { "base": "run-cancelled.json", "path": ["iterationsDone"], "operation": "set", "value": 100001 },
+  { "base": "calibration-completed.json", "path": ["groups"], "operation": "set", "value": -1 },
+  { "base": "calibration-failed.json", "path": [], "operation": "add", "value": true },
+  {
+    "base": "run-summary.json",
+    "path": ["perOrder"],
+    "operation": "oversize",
+    "value": { "orderId": "o_extra", "pOnTime": 1, "q": { "50": 1, "90": 2, "95": 3, "99": 4 } }
+  }
+]

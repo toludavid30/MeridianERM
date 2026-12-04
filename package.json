@@ -1,0 +1,16 @@
+{
+  "name": "meridian",
+  "private": true,
+  "workspaces": ["apps/*", "packages/*"],
+  "engines": { "node": ">=22.12 <23" },
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "web:verify": "npm run verify --workspace apps/web",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": ""
+}

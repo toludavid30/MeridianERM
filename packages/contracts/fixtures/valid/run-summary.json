@@ -1,0 +1,25 @@
+{
+  "_id": "01JBF7G8Q5Y9Z3K6M2N4P8R1T0",
+  "status": "completed",
+  "seed": "20261029",
+  "iterations": 10000,
+  "snapshotId": "snap_2026_11_02_a",
+  "engineVersion": "1.0.3",
+  "engineContract": "1.0",
+  "kpis": {
+    "meanLoss": 0,
+    "var95": 0,
+    "var99": 0,
+    "cvar95": 0,
+    "cvar99": 0,
+    "pMiss": 0.1,
+    "ci95": { "var99": [0, 0] }
+  },
+  "contributions": { "supply": { "cvar99": 0 }, "energy": { "cvar99": 0 }, "market": { "cvar99": 0 } },
+  "histogram": { "metric": "loss", "edges": [0, 1], "counts": [10] },
+  "perOrder": [{ "orderId": "o_1", "pOnTime": 0.95, "expectedDelayDays": 2.4, "q": { "50": 3, "90": 5, "95": 6, "99": 8 } }],
+  "leadTimeHistogram": { "edges": [0, 5, 10], "counts": [2, 8] },
+  "convergence": { "batches": 20, "var99BatchMean": 0, "var99StdErr": 0, "trace": [0] },
+  "timings": { "computeMs": 1200, "persistMs": 100 },
+  "createdAt": "2026-11-02T09:41:00Z"
+}
